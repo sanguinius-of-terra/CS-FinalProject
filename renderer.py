@@ -12,12 +12,12 @@ from rigidbody import RigidBody
 from vector2 import Vector2
 from config    import WINDOW_WIDTH, WINDOW_HEIGHT
 
-BG_COLOR      = (15, 15, 25)
-HUD_BG        = (25, 25, 40, 180)
-TEXT_COLOR    = (220, 220, 255)
+BG_COLOR      = (255, 255, 255)
+HUD_BG        = (255, 255, 255)
+TEXT_COLOR    = (0, 0, 0)
 ACCENT_COLOR  = (80, 200, 255)
 STATIC_TINT   = (100, 100, 120)
-VELOCITY_COLOR= (255, 220, 50)
+VELOCITY_COLOR= (32, 54, 250)
 NORMAL_COLOR  = (255, 80, 80)
 
 
@@ -139,7 +139,7 @@ class Renderer:
         self.screen.blit(panel, (8, 8))
 
         for i, line in enumerate(lines):
-            color = ACCENT_COLOR if line.startswith("[") else TEXT_COLOR
+            color = ACCENT_COLOR
             if "PAUSED" in line:
                 color = (255, 200, 50)
             surf = self.font_sm.render(line, True, color)
@@ -154,7 +154,7 @@ class Renderer:
 
         sub = self.font_sm.render(
             "Select a simulation preset  ↑/↓  ENTER to run  Q to quit",
-            True, TEXT_COLOR
+            True, (25, 25, 50)
         )
         self.screen.blit(sub, (WINDOW_WIDTH // 2 - sub.get_width() // 2, 80))
 
@@ -174,5 +174,5 @@ class Renderer:
 
             desc = sim.get("description") or ""
             if desc:
-                desc_surf = self.font_sm.render(desc[:70], True, (160, 160, 200))
+                desc_surf = self.font_sm.render(desc[:70], True, (255, 255, 255))
                 self.screen.blit(desc_surf, (row_rect.x + 14, row_rect.y + 24))
